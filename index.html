@@ -6,6 +6,9 @@
     <title>Riya D’Silva | Portfolio</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- EmailJS -->
+    <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
 </head>
 <body>
 
@@ -135,24 +138,26 @@
     <div class="container">
         <h2 class="section-title">Contact Me</h2>
 
-        <form class="contact-form">
+        <form id="contact-form" class="contact-form">
             <div class="form-group">
                 <label>Name</label>
-                <input type="text" placeholder="Your Name" required>
+                <input type="text" name="from_name" placeholder="Your Name" required>
             </div>
 
             <div class="form-group">
                 <label>Email</label>
-                <input type="email" placeholder="Your Email" required>
+                <input type="email" name="from_email" placeholder="Your Email" required>
             </div>
 
             <div class="form-group">
                 <label>Message</label>
-                <textarea rows="5" placeholder="Your Message"></textarea>
+                <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
             </div>
 
             <button type="submit" class="btn">Send Message</button>
         </form>
+
+        <p id="status" style="text-align:center;margin-top:10px;"></p>
     </div>
 </section>
 
@@ -167,6 +172,26 @@
         <p>© 2026 Riya D’Silva. All Rights Reserved.</p>
     </div>
 </footer>
+
+<!-- EmailJS Script -->
+<script>
+(function(){
+    emailjs.init("BT8vFr6tukmA9FYjz"); // paste public key
+})();
+
+document.getElementById("contact-form").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    emailjs.sendForm("service_8gyeezs", "template_r5g08g9", this)
+    .then(function() {
+        document.getElementById("status").innerText = "Message sent successfully!";
+        document.getElementById("contact-form").reset();
+    }, function(error) {
+        document.getElementById("status").innerText = "Failed to send message. Try again.";
+        console.log(error);
+    });
+});
+</script>
 
 </body>
 </html>
